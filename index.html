@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10223d">
+  <meta name="description" content="Personal Tracker helps you keep track of spending, savings, and the goals you care about.">
+  <title>Personal Tracker · Online Money Saving System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+<body data-default-view="overview">
+  <main class="auth-layout" id="authScreen">
+    <section class="auth-story">
+      <a class="brand auth-brand" href="index.html?view=overview" aria-label="Personal Tracker home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 22 13.1 16l4.4 4L25 11"/><path d="M19.5 11H25v5.5"/></svg></span>
+        <span class="brand-name">personal<span>tracker</span></span>
+      </a>
+      <div class="auth-story-copy">
+        <span class="auth-eyebrow"><i></i> A calmer way to manage money</span>
+        <h1>Make room for<br><em>what matters.</em></h1>
+        <p>See your money clearly, build a steady savings habit, and keep your goals within reach.</p>
+        <div class="auth-benefits">
+          <div><span>↗</span><p><strong>Know your numbers</strong><small>Income, spending, and savings together</small></p></div>
+          <div><span>◎</span><p><strong>Keep goals in view</strong><small>Small steps that add up over time</small></p></div>
+          <div><span>▤</span><p><strong>Plan each month</strong><small>Set limits and understand your spending</small></p></div>
+        </div>
+      </div>
+      <div class="auth-story-foot"><span>YOUR MONEY. YOUR PACE.</span><span>ONLINE MONEY SAVING SYSTEM</span></div>
+      <div class="auth-orbit auth-orbit-one"></div><div class="auth-orbit auth-orbit-two"></div>
+    </section>
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <div class="auth-mobile-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span><span class="brand-name">personal<span>tracker</span></span></a></div>
+        <div class="auth-heading"><span class="eyebrow">YOUR PERSONAL MONEY SPACE</span><h2 id="authHeading">Welcome back</h2><p id="authSubheading">Sign in to continue to your dashboard.</p></div>
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Sign in</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">Create account</button>
+        </div>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <form class="auth-form" id="loginForm">
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+          <button class="button button-primary auth-submit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <form class="auth-form hidden" id="registerForm">
+          <label>Your name<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="How should we call you?" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+          <label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required></label>
+          <button class="button button-primary auth-submit" type="submit">Create your account <span>→</span></button>
+        </form>
+        <p class="auth-privacy"><span aria-hidden="true">✦</span> Your tracker stays in this browser on this device.</p>
+      </div>
+      <footer class="auth-footer">PERSONAL TRACKER <span>© 2026</span></footer>
+    </section>
+  </main>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html?view=overview" aria-label="Personal Tracker home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 22 13.1 16l4.4 4L25 11"/><path d="M19.5 11H25v5.5"/></svg></span>
+        <span class="brand-name">personal<span>tracker</span></span>
+      </a>
+      <div class="side-label">YOUR MONEY</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="index.html?view=overview" data-page-link="overview"><span class="nav-icon" aria-hidden="true">◫</span>Overview</a>
+        <a class="nav-item" href="index.html?view=transactions" data-page-link="transactions"><span class="nav-icon" aria-hidden="true">↕</span>Transactions</a>
+        <a class="nav-item" href="index.html?view=goals" data-page-link="goals"><span class="nav-icon" aria-hidden="true">◎</span>Savings goals<span class="nav-count" id="goalCount">0</span></a>
+        <a class="nav-item" href="index.html?view=budget" data-page-link="budget"><span class="nav-icon" aria-hidden="true">▤</span>Budget planner</a>
+        <a class="nav-item" href="index.html?view=reports" data-page-link="reports"><span class="nav-icon" aria-hidden="true">▥</span>Reports</a>
+        <div class="side-label account-label">ACCOUNT</div>
+        <a class="nav-item" href="index.html?view=profile" data-page-link="profile"><span class="nav-icon" aria-hidden="true">◉</span>My profile</a>
+      </nav>
+      <div class="sidebar-tip">
+        <span class="tip-star" aria-hidden="true">✳</span>
+        <strong>Small steps add up.</strong>
+        <p>Keep showing up for the plans you make for yourself.</p>
+      </div>
+      <div class="profile-card">
+        <div class="avatar" id="profileAvatar" aria-hidden="true">PT</div>
+        <div class="profile-copy"><strong id="sidebarProfileName">Personal Tracker</strong><small id="sidebarProfileEmail">Your money, your pace</small></div>
+        <button class="signout-button" id="logoutButton" type="button" aria-label="Sign out" title="Sign out">↪</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumbs"><span>PERSONAL FINANCE</span><i>/</i><strong id="breadcrumbTitle">Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><button class="button button-primary top-add" type="button" data-add-entry><span aria-hidden="true">＋</span> Add entry</button></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="overviewView" aria-labelledby="pageTitle">
+          <div class="page-heading">
+            <div><span class="eyebrow">YOUR FINANCIAL SNAPSHOT</span><h1 id="pageTitle">Good day, <span id="greetingName">there</span> <span class="heading-spark">✳</span></h1><p>A little clarity can make your next step feel easier.</p></div>
+            <button class="button button-secondary" type="button" data-add-goal><span class="plus">＋</span> New goal</button>
+          </div>
+          <a class="dashboard-scroll-cue" href="#weeklyActivity">Explore your week <span aria-hidden="true">↓</span></a>
+
+          <div class="summary-grid" aria-label="Money summary">
+            <article class="summary-card balance-card"><div class="summary-top"><span>Available balance</span><span class="card-icon">◉</span></div><strong class="summary-value" id="balanceValue">NPR 0</strong><div class="summary-foot"><span class="status-dot"></span>Income after expenses and savings</div></article>
+            <article class="summary-card"><div class="summary-top"><span>Income this month</span><span class="card-icon income-icon">↗</span></div><strong class="summary-value" id="incomeValue">NPR 0</strong><div class="summary-foot" id="incomeFoot">Money received</div></article>
+            <article class="summary-card"><div class="summary-top"><span>Spent this month</span><span class="card-icon expense-icon">↘</span></div><strong class="summary-value" id="expenseValue">NPR 0</strong><div class="summary-foot" id="expenseFoot">Money spent</div></article>
+            <article class="summary-card savings-card"><div class="summary-top"><span>Total saved</span><span class="card-icon saving-icon">✳</span></div><strong class="summary-value" id="savedValue">NPR 0</strong><div class="summary-foot">Across your savings entries</div></article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading chart-heading"><div><span class="eyebrow">YOUR MONEY, OVER TIME</span><h2>Monthly activity</h2></div><div class="chart-legend"><span><i class="legend-dot legend-income"></i>Income</span><span><i class="legend-dot legend-expense"></i>Spending</span><span><i class="legend-dot legend-saving"></i>Savings</span></div></div>
+              <div class="chart-axis"><span>NPR</span><span>Last 6 months</span></div>
+              <div class="chart" id="monthlyChart" role="img" aria-label="Monthly income, spending, and savings"></div>
+            </article>
+            <article class="panel goals-preview-panel">
+              <div class="panel-heading"><div><span class="eyebrow">ON YOUR MIND</span><h2>Savings goals</h2></div><a class="text-button" href="index.html?view=goals">See all <span>→</span></a></div>
+              <div class="goal-preview-list" id="goalPreview"></div>
+              <button class="goal-add-link" type="button" data-add-goal><span>＋</span> Create a savings goal</button>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading recent-heading"><div><span class="eyebrow">YOUR MONEY ACTIVITY</span><h2>Recent entries</h2></div><a class="text-button" href="index.html?view=transactions">All entries <span>→</span></a></div>
+            <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>TYPE</th><th>DATE</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+          </article>
+
+          <section class="panel weekly-activity-panel" id="weeklyActivity" aria-labelledby="weeklyActivityTitle">
+            <div class="weekly-panel-heading">
+              <div class="weekly-heading-copy"><span class="eyebrow">A CLOSER LOOK</span><h2 id="weeklyActivityTitle">Your week at a glance</h2><p>Tap a day to open its transactions.</p></div>
+              <div class="weekly-stat"><span>Spent in 7 days</span><strong id="weeklySpendTotal">NPR 0</strong></div>
+              <div class="weekly-stat no-spend-stat"><span>No-spend days</span><strong id="noSpendDays">0 of 7</strong></div>
+            </div>
+            <div class="weekly-activity-chart" id="weeklyActivityChart" aria-label="Daily spending during the last seven days"></div>
+            <div class="weekly-chart-legend"><span><i></i>Daily spending</span><small>Each day opens its transaction list</small></div>
+          </section>
+
+          <section class="savings-sprint-panel" aria-labelledby="savingsSprintTitle">
+            <div class="sprint-decoration" aria-hidden="true"><span>✳</span><i></i><i></i><i></i></div>
+            <div class="sprint-copy"><span class="eyebrow">A PERSONAL MINI-CHALLENGE</span><h2 id="savingsSprintTitle">Your 7-day savings sprint</h2><p id="savingsSprintDescription">Pick a target and build momentum with small contributions over the next week.</p></div>
+            <div class="sprint-progress-area" id="savingsSprintProgress"></div>
+            <button class="button button-primary sprint-button" type="button" id="savingsSprintButton" data-sprint-action>Start a sprint <span>→</span></button>
+          </section>
+        </section>
+
+        <section class="view" id="transactionsView" aria-labelledby="transactionsTitle" hidden>
+          <div class="page-heading"><div><span class="eyebrow">YOUR MONEY ACTIVITY</span><h1 id="transactionsTitle">Transactions</h1><p>Keep track of what comes in, goes out, and gets saved.</p></div><button class="button button-primary" type="button" data-add-entry><span class="plus">＋</span> Add entry</button></div>
+          <article class="panel list-panel">
+            <div class="list-toolbar"><label class="sr-only" for="typeFilter">Filter by entry type</label><select id="typeFilter"><option value="all">All entries</option><option value="income">Income</option><option value="expense">Spending</option><option value="saving">Savings</option></select><label class="sr-only" for="searchInput">Search entries</label><input id="searchInput" type="search" placeholder="Search entries" autocomplete="off"><button class="button button-secondary" id="exportButton" type="button">Download CSV</button></div>
+            <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>TYPE</th><th>DATE</th><th class="align-right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+            <p class="table-note">Your entries are saved in this browser on this device.</p>
+          </article>
+        </section>
+
+        <section class="view" id="goalsView" aria-labelledby="goalsTitle" hidden>
+          <div class="page-heading goals-page-heading"><div><span class="eyebrow">SAVE TOWARD SOMETHING</span><h1 id="goalsTitle">Your goals, one step at a time</h1><p>Set a target, add savings entries, and watch your progress grow.</p></div><button class="button button-primary" type="button" data-add-goal><span class="plus">＋</span> Create a goal</button></div>
+          <div class="goals-grid" id="goalsGrid"></div>
+          <div class="goal-note"><span aria-hidden="true">✳</span><p><strong>Every contribution counts.</strong> Add a savings entry and connect it to a goal to update its progress.</p></div>
+        </section>
+
+        <section class="view" id="budgetView" aria-labelledby="budgetTitle" hidden>
+          <div class="page-heading"><div><span class="eyebrow">PLAN YOUR SPENDING</span><h1 id="budgetTitle">Monthly budget</h1><p>Set a limit for each category and see how much room you have left.</p></div><button class="button button-primary" type="button" data-add-budget><span class="plus">＋</span> Set a limit</button></div>
+          <article class="panel budget-period-panel"><label for="budgetMonth">Budget month</label><input id="budgetMonth" type="month" aria-label="Budget month"></article>
+          <div class="budget-summary-grid" id="budgetSummary"></div>
+          <div class="budget-grid" id="budgetGrid"></div>
+        </section>
+
+        <section class="view" id="reportsView" aria-labelledby="reportsTitle" hidden>
+          <div class="page-heading"><div><span class="eyebrow">UNDERSTAND YOUR MONEY</span><h1 id="reportsTitle">Monthly reports</h1><p>Review your income, spending, savings, and spending categories.</p></div><label class="report-month-label" for="reportMonth">Report month<input id="reportMonth" type="month" aria-label="Report month"></label></div>
+          <div class="report-summary-grid" id="reportSummary"></div>
+          <article class="panel category-report-panel"><div class="panel-heading"><div><span class="eyebrow">SPENDING BREAKDOWN</span><h2>Where your money went</h2></div></div><div class="category-report-list" id="categoryReport"></div></article>
+          <article class="panel report-note-panel" id="reportNote"></article>
+        </section>
+
+        <section class="view" id="profileView" aria-labelledby="profileTitle" hidden>
+          <div class="page-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h1 id="profileTitle">My profile</h1><p>Review your account details and update your display name.</p></div></div>
+          <div class="profile-page-grid">
+            <article class="panel profile-details-card">
+              <div class="profile-hero"><div class="profile-large-avatar" id="profileLargeAvatar">PT</div><div><span class="eyebrow">PERSONAL TRACKER ACCOUNT</span><h2 id="profileDisplayName">Your name</h2><p id="profileDisplayEmail">you@example.com</p></div></div>
+              <div class="profile-stats"><div><span>Transactions</span><strong id="profileTransactionCount">0</strong></div><div><span>Savings goals</span><strong id="profileGoalCount">0</strong></div><div><span>Monthly budgets</span><strong id="profileBudgetCount">0</strong></div></div>
+              <p class="profile-storage-note">Your account and tracker information are saved in this browser on this device.</p>
+            </article>
+            <article class="panel profile-edit-card">
+              <div class="panel-heading"><div><span class="eyebrow">ACCOUNT DETAILS</span><h2>Profile information</h2></div></div>
+              <form id="profileForm" class="profile-form">
+                <label>Full name<input name="name" id="profileNameInput" type="text" minlength="2" maxlength="80" required></label>
+                <label>Email address<input name="email" id="profileEmailInput" type="email" readonly></label>
+                <label>Member since<input id="profileCreatedInput" type="text" readonly></label>
+                <button class="button button-primary" type="submit">Save profile</button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="entryDialog" aria-labelledby="entryDialogTitle">
+    <form class="modal-card" id="entryForm">
+      <div class="modal-head"><div><span class="eyebrow">ADD TO YOUR TRACKER</span><h2 id="entryDialogTitle">New entry</h2></div><button class="icon-button" type="button" data-close="entryDialog" aria-label="Close">×</button></div>
+      <label>Entry type<select name="type" id="entryType" required><option value="expense">Spending</option><option value="income">Income</option><option value="saving">Savings contribution</option></select></label>
+      <label>Description<input name="description" type="text" maxlength="100" placeholder="e.g. groceries, salary, or a goal contribution" required></label>
+      <label>Category<select name="category" id="entryCategory" required></select></label>
+      <div class="form-row"><label>Amount (NPR)<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></label><label>Date<input name="date" id="entryDate" type="date" required></label></div>
+      <label id="goalField" hidden>Link to a savings goal (optional)<select name="goalId" id="entryGoal"><option value="">General savings (no linked goal)</option></select></label>
+      <p class="form-error" id="entryError" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close="entryDialog">Cancel</button><button class="button button-primary" type="submit">Save entry <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="goalDialog" aria-labelledby="goalDialogTitle">
+    <form class="modal-card" id="goalForm">
+      <div class="modal-head"><div><span class="eyebrow">MAKE IT REAL</span><h2 id="goalDialogTitle">Create a savings goal</h2></div><button class="icon-button" type="button" data-close="goalDialog" aria-label="Close">×</button></div>
+      <label>Goal name<input name="title" type="text" maxlength="80" placeholder="e.g. Emergency fund" required></label>
+      <div class="form-row"><label>Target amount (NPR)<input name="target" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="30000" required></label><label>Target date <span class="optional-label">Optional</span><input name="targetDate" type="date"></label></div>
+      <div class="starting-savings-field"><label>Starting savings (NPR) <span class="optional-label">Optional</span><input name="initialSavings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="0"></label><p>This amount is added as a savings entry for this goal.</p></div>
+      <p class="form-error" id="goalError" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close="goalDialog">Cancel</button><button class="button button-primary" type="submit">Create goal <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="savingsSprintDialog" aria-labelledby="savingsSprintDialogTitle">
+    <form class="modal-card" id="savingsSprintForm">
+      <div class="modal-head"><div><span class="eyebrow">ONE WEEK, ONE SMALL TARGET</span><h2 id="savingsSprintDialogTitle">Set your sprint target</h2></div><button class="icon-button" type="button" data-close="savingsSprintDialog" aria-label="Close">×</button></div>
+      <p class="sprint-dialog-copy">Choose an amount you can aim to save over the next seven days. Your savings entries will update the progress automatically.</p>
+      <label>7-day savings target (NPR)<input name="target" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 1500" required></label>
+      <p class="form-error" id="savingsSprintError" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close="savingsSprintDialog">Cancel</button><button class="button button-primary" type="submit">Start 7-day sprint <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="budgetDialog" aria-labelledby="budgetDialogTitle">
+    <form class="modal-card" id="budgetForm">
+      <div class="modal-head"><div><span class="eyebrow">MAKE A MONTHLY PLAN</span><h2 id="budgetDialogTitle">Set a category limit</h2></div><button class="icon-button" type="button" data-close="budgetDialog" aria-label="Close">×</button></div>
+      <label>Spending category<select name="category" id="budgetCategory" required></select></label>
+      <div class="form-row"><label>Monthly limit (NPR)<input name="limit" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="5000" required></label><label>Month<input name="month" id="budgetFormMonth" type="month" required></label></div>
+      <p class="form-error" id="budgetError" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close="budgetDialog">Cancel</button><button class="button button-primary" type="submit">Save limit <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
